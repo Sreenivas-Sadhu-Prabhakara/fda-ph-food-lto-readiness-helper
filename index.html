@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>FDA-PH Food LTO Readiness Helper · Open MSME</title>
+  <meta name="description" content="A free, offline checklist for Philippine food businesses: find out if you need an FDA License to Operate and product CPRs, get the documentary requirements, and build an application-prep pack. Does not compute fees or licence validity.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="FDA-PH Food LTO Readiness Helper · Open MSME">
+  <meta property="og:description" content="Find out if you need an FDA License to Operate and CPRs, list the documents, and build an application-prep pack — all offline.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">FDA-PH food LTO</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Food &amp; tourism · Philippines</div>
+        <h1>FDA-PH Food LTO Readiness Helper</h1>
+        <p class="lede">Answer a few questions about your food business and find out whether you need an FDA <strong>License to Operate</strong> and product <strong>Certificates of Product Registration</strong>, see exactly which documents to prepare, and build an application-prep pack you can print. Everything stays on your device.</p>
+        <div class="who">
+          <span class="pill">Caterers &amp; food vendors</span>
+          <span class="pill">Small food manufacturers</span>
+          <span class="pill reg">RA 9711 · AO 2020-0017</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Readiness helper steps">
+        <button role="tab" id="tab-business" data-tab aria-controls="panel-business" aria-selected="true" type="button">Your business</button>
+        <button role="tab" id="tab-need" data-tab aria-controls="panel-need" aria-selected="false" type="button">What you need</button>
+        <button role="tab" id="tab-renewal" data-tab aria-controls="panel-renewal" aria-selected="false" type="button">Licence &amp; renewal</button>
+        <button role="tab" id="tab-pack" data-tab aria-controls="panel-pack" aria-selected="false" type="button">Prep pack</button>
+      </div>
+
+      <!-- ============ TAB 1: Your business ============ -->
+      <section role="tabpanel" id="panel-business" aria-labelledby="tab-business" class="panel">
+        <p class="lead">Tell us what your business does with food. Nothing you type leaves this page — it is kept only in this browser, on this device. The answers drive every other tab.</p>
+        <form id="biz" autocomplete="off">
+          <fieldset class="qset">
+            <legend>1. What does your business mainly do with food?</legend>
+            <p class="qhint">Pick the one that fits best. If you do more than one, pick the most involved (manufacturing outranks trading).</p>
+            <div id="activity-opts"></div>
+          </fieldset>
+
+          <fieldset class="qset" id="q-also" hidden>
+            <legend>2. Do you also make or pack labelled products?</legend>
+            <div class="opt">
+              <input type="checkbox" id="packsLabelled">
+              <label for="packsLabelled">I also make, cook, process, bottle or pack <strong>labelled food products for sale</strong> (beyond serving food directly).
+                <span class="sub">If yes, that activity needs an FDA License to Operate even for a caterer or restaurant.</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qset">
+            <legend>3. Are your products pre-packaged and labelled?</legend>
+            <div class="opt">
+              <input type="checkbox" id="prepackaged">
+              <label for="prepackaged">The food I sell is <strong>pre-packaged and labelled</strong> (not only made-to-order or served fresh).
+                <span class="sub">Pre-packaged processed food is what needs a Certificate of Product Registration.</span></label>
+            </div>
+            <div class="opt">
+              <input type="checkbox" id="dairy">
+              <label for="dairy">One or more products is <strong>locally made milk or dairy</strong>.
+                <span class="sub">Locally made milk and dairy follow a different FDA process — the tool will flag this.</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qset">
+            <legend>4. How is the business registered?</legend>
+            <p class="qhint">This decides which business-registration document the FDA asks for.</p>
+            <div class="field">
+              <label for="structure">Business structure</label>
+              <select id="structure"></select>
+            </div>
+            <div class="opt">
+              <input type="checkbox" id="diffAddress">
+              <label for="diffAddress">My <strong>operating address is different</strong> from my registered business-name address.
+                <span class="sub">If yes, the FDA also asks for a business/mayor's permit.</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qset">
+            <legend>5. For your prep pack (optional)</legend>
+            <div class="field">
+              <label for="bizname">Business name <span class="hint">shown on the printed pack only</span></label>
+              <input type="text" id="bizname" maxlength="120" placeholder="e.g. Aling Nena's Kitchen">
+            </div>
+          </fieldset>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="reset" type="button">Clear answers</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ TAB 2: What you need ============ -->
+      <section role="tabpanel" id="panel-need" aria-labelledby="tab-need" class="panel" hidden>
+        <p class="lead">What your answers mean for FDA and LGU licensing. Every result shows the rule it comes from and whether that rule is verified against a source or is this tool's own reading. None of this makes you compliant — it tells you what to prepare.</p>
+        <div id="need-out"></div>
+      </section>
+
+      <!-- ============ TAB 3: Licence & renewal ============ -->
+      <section role="tabpanel" id="panel-renewal" aria-labelledby="tab-renewal" class="panel" hidden>
+        <p class="lead">Already have a licence, or got an Order of Payment? This tool does <strong>not</strong> work out how long a licence lasts or what the fee is — those are disputed right now (see below). Type the dates and amount from your own documents; the tool only works out when your 90-day renewal window opens.</p>
+
+        <div class="cols">
+          <section class="card">
+            <h2>From your licence</h2>
+            <div class="field">
+              <label for="expiry">Expiry date printed on your FDA licence</label>
+              <div class="inp"><input type="date" id="expiry"></div>
+            </div>
+            <div class="field">
+              <label for="opamount">Amount on your FDA Order of Payment <span class="hint">as printed</span></label>
+              <div class="inp"><input type="text" id="opamount" maxlength="40" placeholder="e.g. PHP 1,010.00"></div>
+            </div>
+            <p class="qhint">The amount is stored and shown exactly as you type it — the tool does no arithmetic on it.</p>
+          </section>
+          <section class="card">
+            <h2>Renewal window</h2>
+            <div id="renewal-out"><p class="empty">Enter the expiry date to see your renewal window.</p></div>
+          </section>
+        </div>
+
+        <section class="prose">
+          <h2>Why this tool will not compute your fee or expiry</h2>
+          <p>The newer FDA fee schedule (<strong>AO 2024-0016</strong>) is suspended, so the older <strong>AO 50 s. 2001</strong> fees apply until the State of National Energy Emergency is lifted. <strong>AO 2024-0015</strong> set longer licence lives (for example 3 years initial / 6 years renewal for micro and small establishments), but sources disagree on whether those periods apply to a licence issued while AO 2024-0016 is suspended. Because the validity period is genuinely unsettled, the honest thing is to read the expiry date off your own licence rather than compute one. Renewal opens <strong>90 days before</strong> expiry.</p>
+          <div class="note">If your renewal window has not opened yet, note the date — you cannot file earlier.</div>
+        </section>
+      </section>
+
+      <!-- ============ TAB 4: Prep pack ============ -->
+      <section role="tabpanel" id="panel-pack" aria-labelledby="tab-pack" class="panel" hidden>
+        <p class="lead">A one-page summary of your situation, the documents to gather and the steps to take. Check your figures against the current FDA eServices requirements before you file, then print or save it as a PDF.</p>
+        <div class="btnrow">
+          <button class="btn primary" id="print" type="button">Print / Save PDF</button>
+        </div>
+        <div id="pack-out" class="pack"></div>
+        <section class="prose">
+          <h2>Scope &amp; accuracy</h2>
+          <p>This is a <strong>readiness helper</strong>, not an official determination and not a filing. It does not submit anything to the FDA, does not compute fees or licence validity, and does not make you licensed, compliant or exempt. The document checklist follows the FDA Citizen's Charter for the initial food LTO (under AO 2020-0017) as published in 2023 — always check it against the current checklist on <a href="https://eservices.fda.gov.ph">eservices.fda.gov.ph</a> before filing, because requirements change. Whether a restaurant or caterer is outside the FDA LTO is this tool's reading of the rules, not an FDA ruling; confirm with your LGU and the FDA. Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>.</p>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

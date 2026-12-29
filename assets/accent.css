@@ -1,0 +1,79 @@
+/* FDA-PH Food LTO Readiness Helper — accent colour + this tool's own components.
+   Styles only; all sizing via classes so a strict CSP never has to allow inline style. */
+:root { --tool:#0f766e; } /* FDA-PH health/food — teal */
+
+/* Tabs */
+.tabs { display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--line); margin:22px 0 0; padding:0; }
+.tabs button { font:inherit; font-size:.9rem; font-weight:600; cursor:pointer; padding:10px 14px; border:1px solid transparent; border-bottom:none; border-radius:9px 9px 0 0; background:transparent; color:var(--ink-2); margin-bottom:-1px; }
+.tabs button[aria-selected=true] { background:var(--surface); border-color:var(--line); color:var(--tool-text); border-bottom:1px solid var(--surface); }
+.tabs button:hover { color:var(--ink); }
+.panel { padding:24px 0; }
+.panel[hidden] { display:none; }
+.panel > .lead { color:var(--ink-2); max-width:66ch; margin:0 0 18px; }
+
+/* Question groups */
+.qset { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:16px 18px; margin:0 0 16px; }
+.qset > legend { font-weight:700; padding:0; font-size:1rem; }
+.qset .qhint { color:var(--ink-3); font-size:.85rem; margin:4px 0 12px; }
+.opt { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line); }
+.opt:first-of-type { border-top:none; }
+.opt input { width:auto; margin:3px 0 0; flex:0 0 auto; }
+.opt label { font-size:.92rem; color:var(--ink); cursor:pointer; }
+.opt label .sub { display:block; color:var(--ink-3); font-size:.82rem; font-weight:400; }
+.inline { display:flex; gap:18px; flex-wrap:wrap; }
+
+/* Verdict cards */
+.verdict { border:1px solid var(--line); border-left:4px solid var(--line-2); border-radius:var(--radius); background:var(--surface); padding:14px 16px; margin:0 0 12px; }
+.verdict.req { border-left-color:var(--tool); }
+.verdict.no { border-left-color:var(--ink-3); }
+.verdict.warnc { border-left-color:var(--warn); }
+.verdict .vhead { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; }
+.verdict .vtitle { font-weight:700; font-size:1rem; }
+.verdict .vans { font-family:var(--mono); font-size:.82rem; font-weight:700; color:var(--tool-text); }
+.verdict.no .vans { color:var(--ink-3); }
+.verdict .vdetail { color:var(--ink-2); font-size:.92rem; margin:8px 0; }
+.rule { font-size:.82rem; color:var(--ink-3); background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin-top:8px; }
+.rule .flag { font-family:var(--mono); font-weight:700; }
+.rule .flag.unver { color:var(--warn); }
+.rule .flag.ver { color:var(--ok); }
+.rule a { word-break:break-word; }
+
+/* Warnings — loud, never hidden */
+.warnbox { border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line)); border-left:4px solid var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border-radius:10px; padding:12px 14px; margin:0 0 14px; color:var(--ink); font-size:.9rem; }
+.warnbox b { color:var(--bad); }
+.warnbox ul { margin:6px 0 0; padding-left:20px; }
+
+/* Checklist */
+.checklist { list-style:none; padding:0; margin:12px 0 0; }
+.checklist li { display:flex; gap:11px; align-items:flex-start; border:1px solid var(--line); border-radius:9px; background:var(--surface); padding:11px 13px; margin:0 0 9px; }
+.checklist input { width:auto; margin:2px 0 0; flex:0 0 auto; }
+.checklist .doc-label { font-weight:600; font-size:.92rem; color:var(--ink); }
+.checklist .doc-note { display:block; color:var(--ink-3); font-size:.82rem; font-weight:400; margin-top:3px; }
+.checklist li.done .doc-label { text-decoration:line-through; color:var(--ink-3); }
+.src { font-size:.78rem; color:var(--ink-3); margin-top:4px; }
+.src a { word-break:break-word; }
+
+/* Progress + status pills */
+.prog { font-size:.85rem; color:var(--ink-2); margin:4px 0 0; }
+.statuspill { display:inline-block; font-family:var(--mono); font-size:.75rem; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid var(--line-2); }
+.statuspill.open { color:#fff; background:var(--tool); border-color:var(--tool); }
+.statuspill.notyet { color:var(--ink-2); background:var(--surface-2); }
+.statuspill.expired { color:#fff; background:var(--bad); border-color:var(--bad); }
+
+/* Prep pack */
+.pack { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:20px; }
+.pack h3 { font-size:1rem; margin:18px 0 8px; }
+.pack h3:first-child { margin-top:0; }
+.pack dl { margin:0 0 10px; }
+.pack dt { font-size:.78rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:.03em; }
+.pack dd { margin:0 0 8px; font-size:.95rem; color:var(--ink); }
+.pack ol, .pack ul { padding-left:20px; color:var(--ink-2); }
+.pack .amt { font-family:var(--mono); }
+.empty { color:var(--ink-3); font-style:italic; }
+
+/* Print: show only the pack */
+@media print {
+  .tabs, .hero .who, form .qset { }
+  body.printing .topbar, body.printing .hero, body.printing .tabs, body.printing .panel:not(#panel-pack), body.printing .btnrow, body.printing .foot { display:none !important; }
+  body.printing .panel#panel-pack { display:block !important; padding:0; }
+}
