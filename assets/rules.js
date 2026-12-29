@@ -154,7 +154,11 @@
     // Verdict 2 — Certificate of Product Registration (CPR)
     // CPR applies to processed, pre-packaged food PRODUCTS you manufacture or import for sale.
     var cprActivity = needsLto && (ltoActivity === "manufacturer" || ltoActivity === "importer");
-    var prepackaged = ans.prepackaged === true;
+    // A food-service business that answers it ALSO packs labelled products for sale (alsoPacks)
+    // is, by that answer, selling pre-packaged labelled products — each needs a CPR. Treat
+    // prepackaged as true for it so the CPR verdict can never contradict the LTO verdict, which
+    // already licenses that same packing activity as a Food Manufacturer.
+    var prepackaged = ans.prepackaged === true || alsoPacks;
     if (cprActivity && prepackaged) {
       out.verdicts.push({
         id: "cpr", title: "Certificate of Product Registration (CPR)", answer: "Required — one per product",

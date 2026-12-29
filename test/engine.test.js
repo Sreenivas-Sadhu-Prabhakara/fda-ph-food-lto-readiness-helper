@@ -37,6 +37,27 @@ test("food service that also packs labelled products: LTO required (manufacturer
   assert.ok(/Required/.test(cpr.answer), "packed labelled products need a CPR");
 });
 
+// MISLEAD 1c — a food-service business that answers it ALSO packs labelled products for sale
+// must be told each product needs a CPR, even when the separate "pre-packaged" box is left
+// unticked. The CPR verdict must never contradict the LTO verdict (which already treats the
+// packing as manufacturing). Selling an unregistered product is an FDA violation.
+test("food service that packs labelled products: CPR required even if the prepackaged box is unticked", () => {
+  const r = LTO.assess({ activity: "service", packsLabelled: true, prepackaged: false });
+  const lto = r.verdicts.find(v => v.id === "lto");
+  assert.strictEqual(lto.answer, "Required", "packing labelled products => LTO required");
+  const cpr = r.verdicts.find(v => v.id === "cpr");
+  assert.ok(/Required/.test(cpr.answer), "packing labelled products for sale needs a CPR per product");
+  assert.ok(!/does not get a CPR|Not for unpackaged/i.test(cpr.answer), "CPR verdict must not read as 'not needed'");
+});
+
+// Guard the other side: a plain caterer who does NOT pack labelled products still gets no CPR
+// (its suppliers register their products), so the fix above does not over-trigger.
+test("plain food service (no packing) does not get a product-CPR requirement", () => {
+  const r = LTO.assess({ activity: "service", packsLabelled: false, prepackaged: false });
+  const cpr = r.verdicts.find(v => v.id === "cpr");
+  assert.ok(/suppliers must|do not register/i.test(cpr.answer), "a non-packing caterer registers no products itself");
+});
+
 // MISLEAD 4 — the document checklist must match the establishment type and structure,
 // and never silently omit or invent documents.
 test("manufacturer, sole prop, same address: DTI + SMF + RMP, no mayor's permit", () => {
