@@ -1,7 +1,7 @@
 /* FDA-PH Food LTO Readiness Helper — DOM glue over the pure engine in rules.js.
  * No network. All state stays in this browser (localStorage), on this device.
  * No inline style= is ever injected (strict CSP would drop it): sizing is by class.
- * Every value written into an <option> is explicit so a label can never be submitted.
+ * Every option element carries an explicit value so a label can never be submitted.
  * Part of Open MSME. MIT. */
 (function () {
   "use strict";
